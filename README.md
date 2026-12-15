@@ -1,21 +1,28 @@
-# Assignment 1: Data and Arithmetic in x86-64 Assembly
+Project overview:
+The purpose of the program is to declare variables of different data types, store them memory, transfer them between memory and CPU registers, and perform arithmetic operations.
 
-A NASM program that declares values of different sizes, moves data between memory and CPU registers, and stores arithmetic results for inspection in the SASM debugger.
+Environment and Program structure:
+IDE: SASM
+Assembler: NASM
+Architecture: x86-64
+Syntax: Intel(NASM)
 
-**Environment:** SASM · NASM · x86-64 · Intel syntax
+Sections:
+section data-stores initialized variables 
+section bss-reserves memory for variables
+section text -contains executable instructions(transfer, addition, substraction, multiplication, division)
 
-## Program structure
+The registers used to temporarily store values, memory stores variables and calculated results.
 
-| Section | Purpose |
-| --- | --- |
-| `.data` | Holds initialized variables. |
-| `.bss` | Reserves space for variables and results. |
-| `.text` | Contains the executable instructions. |
+Data representation:
+data types: db 1 byte(8bits), dw 2 bytes(16 bits), dd 4 bytes(32bits), dq 8 bytes(64 bits)
 
-The program uses `db`, `dw`, `dd`, and `dq` to define values of 8, 16, 32, and 64 bits. `MOV` copies data between registers and memory. `MOVZX` copies a smaller unsigned value into a larger register and fills the upper bits with zeros.
+Implementation and results: 
+MOV transfers data between registers and memory, MOVZX transfers a smaller unsigned value into a larger register and fills higher bits with zeros. Both are used in the program to transfer data.
 
-## Results
+The program also implements ADD, SUB,IMUL, DIV, signed addition operation. 
 
+Results: 
 | Operation | Expected | Actual |
 | :--- | ---: | ---: |
 | Addition (`ADD`) | 133 | 133 |
@@ -25,17 +32,10 @@ The program uses `db`, `dw`, `dd`, and `dq` to define values of 8, 16, 32, and 6
 | Division remainder (`DIV`) | 5 | 5 |
 | Signed addition (`ADD`) | -29 | -29 |
 
-All six observed values match the expected results.
+Instructions to assemble and run: 
+Open SASM, select NASM as the assembler, select x86-64 architecture. Open assignment1_assembler_sourcecode.asm and execute the program. Check thr content of registers and memory values using the debugger.
 
-## Build and run
-
-1. Open **SASM** and select **NASM** in **x64** mode.
-2. Open [`src/assignment1_assembler_sourcecode.asm`](src/assignment1_assembler_sourcecode.asm).
-3. Start a debugging session and step through the instructions. Inspect the registers and the values stored in memory, then compare them with the table above.
-
-## Screenshots
-
-Click any screenshot to open it at full size.
+Screenshots:
 
 | Screenshot 1 | Screenshot 2 |
 | --- | --- |
